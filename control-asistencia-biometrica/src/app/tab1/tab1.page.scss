@@ -1,0 +1,230 @@
+/**
+ * 🎨 ESTILOS DE LA PÁGINA DE AUTENTICACIÓN - Clase Magistral
+ * 
+ * Estos estilos hacen que nuestra aplicación se vea profesional y sea fácil de usar.
+ * Cada regla CSS tiene un propósito específico para mejorar la experiencia del usuario.
+ * 
+ * Metáfora: Es como decorar y organizar un salón de clases para que sea
+ * acogedor, funcional y fácil de navegar para los estudiantes.
+ */
+
+/* Contenedor principal - como el "layout" general del salón */
+.auth-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 80vh;
+  padding: 20px;
+  gap: 24px;
+}
+
+/* Sección de bienvenida - como el "pizarrón principal" */
+.welcome-section {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.welcome-section ion-icon {
+  font-size: 4rem;
+  margin-bottom: 16px;
+}
+
+.welcome-section h1 {
+  font-size: 2rem;
+  font-weight: bold;
+  color: var(--ion-color-primary);
+  margin: 16px 0 8px 0;
+}
+
+.welcome-section p {
+  font-size: 1.1rem;
+  color: var(--ion-color-medium);
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* Tarjeta de estado - como un "tablero de anuncios" */
+.status-card {
+  width: 100%;
+  max-width: 400px;
+  margin: 0;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.status-card ion-card-header {
+  padding-bottom: 8px;
+}
+
+.status-card ion-card-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.2rem;
+}
+
+.status-card ion-card-title ion-icon {
+  font-size: 1.5rem;
+}
+
+.status-card ion-card-content {
+  padding-top: 8px;
+}
+
+.status-card ion-card-content p {
+  margin: 8px 0;
+  line-height: 1.4;
+}
+
+/* Botones de acción - como los "controles principales" */
+.action-buttons {
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.action-buttons ion-button {
+  height: 56px;
+  font-size: 1rem;
+  font-weight: 500;
+  border-radius: 8px;
+  text-transform: none;
+}
+
+.action-buttons ion-button ion-icon {
+  font-size: 1.3rem;
+  margin-right: 8px;
+}
+
+/* Botón principal más destacado */
+.action-buttons ion-button[color="primary"] {
+  --box-shadow: 0 4px 12px rgba(var(--ion-color-primary-rgb), 0.3);
+  font-weight: 600;
+}
+
+/* Efectos hover para botones (en dispositivos que lo soporten) */
+@media (hover: hover) {
+  .action-buttons ion-button:hover {
+    transform: translateY(-2px);
+    transition: transform 0.2s ease;
+  }
+}
+
+/* Sección de información - como "notas al pie" */
+.info-section {
+  width: 100%;
+  max-width: 400px;
+  margin-top: 20px;
+}
+
+.info-section ion-item {
+  --background: transparent;
+  --padding-start: 0;
+  --inner-padding-end: 0;
+}
+
+.info-section ion-label h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ion-color-dark);
+  margin-bottom: 4px;
+}
+
+.info-section ion-label p {
+  font-size: 0.9rem;
+  color: var(--ion-color-medium);
+  line-height: 1.4;
+  margin: 0;
+}
+
+/* Spinner de carga personalizado */
+ion-spinner {
+  width: 20px;
+  height: 20px;
+}
+
+/* Responsividad para tablets y pantallas grandes */
+@media (min-width: 768px) {
+  .auth-container {
+    max-width: 500px;
+    margin: 0 auto;
+  }
+  
+  .welcome-section h1 {
+    font-size: 2.5rem;
+  }
+  
+  .welcome-section p {
+    font-size: 1.2rem;
+  }
+}
+
+/* Modo oscuro - para que se vea bien en cualquier tema */
+@media (prefers-color-scheme: dark) {
+  .status-card {
+    box-shadow: 0 4px 12px rgba(255, 255, 255, 0.1);
+  }
+  
+  .welcome-section h1 {
+    color: var(--ion-color-primary-tint);
+  }
+}
+
+/* Animaciones suaves para mejorar la experiencia */
+.auth-container > * {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Diferentes delays para crear efecto escalonado */
+.welcome-section {
+  animation-delay: 0.1s;
+}
+
+.status-card {
+  animation-delay: 0.2s;
+}
+
+.action-buttons {
+  animation-delay: 0.3s;
+}
+
+.info-section {
+  animation-delay: 0.4s;
+}
+
+/* Estados de carga y deshabilitado */
+ion-button[disabled] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Mejoras de accesibilidad */
+@media (prefers-reduced-motion: reduce) {
+  .auth-container > * {
+    animation: none;
+  }
+  
+  .action-buttons ion-button:hover {
+    transform: none;
+  }
+}
+
+/* Focus visible para navegación por teclado */
+ion-button:focus-visible {
+  outline: 2px solid var(--ion-color-primary);
+  outline-offset: 2px;
+}

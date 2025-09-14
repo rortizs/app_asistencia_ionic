@@ -1,0 +1,7 @@
+{
+  "name": "control-asistencia-biometrica",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
